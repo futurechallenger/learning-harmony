@@ -2,12 +2,13 @@ import { ThemedButton } from '../components/ThemedButton';
 import { TabsSamples } from '../components/TabsSamples';
 import { PopupSamples } from '../components/PopupSamples';
 import { AsyncSamples } from '../components/AsyncSamples';
+import { HttpRequestSamples} from '../components/HttpRequestSamples'
 
 @Entry
 @ComponentV2
 struct Index {
   navStack: NavPathStack = new NavPathStack()
-  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples']
+  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples', 'HttpRequest']
 
   aboutToAppear(): void {
     console.log('>>>Index > aboutToAppear')
@@ -80,6 +81,8 @@ struct Index {
       TabsSamples()
     } else if (name === "Async") {
       AsyncSamples()
+    } else if (name === "HttpRequest") {
+      HttpRequestSamples()
     }
   }
 
@@ -90,6 +93,8 @@ struct Index {
       this.navStack.pushPath({ name: 'Tabs' })
     } else if (name === 'AsyncSamples') {
       this.navStack.pushPath({ name: 'Async' })
+    } else if (name === 'HttpRequest') {
+      this.navStack.pushPath({ name: 'HttpRequest' })
     }
   }
 }
