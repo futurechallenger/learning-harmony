@@ -3,12 +3,14 @@ import { TabsSamples } from '../components/TabsSamples';
 import { PopupSamples } from '../components/PopupSamples';
 import { AsyncSamples } from '../components/AsyncSamples';
 import { HttpRequestSamples} from '../components/HttpRequestSamples'
+import { AnimationSamples } from '../components/AnimationSamples'
+import { KeyframeAnimationSamples } from '../components/KeyframeAnimationSamples'
 
 @Entry
 @ComponentV2
 struct Index {
   navStack: NavPathStack = new NavPathStack()
-  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples', 'HttpRequest']
+  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples', 'HttpRequest', 'Animation', 'KeyframeAnimation']
 
   aboutToAppear(): void {
     console.log('>>>Index > aboutToAppear')
@@ -83,6 +85,10 @@ struct Index {
       AsyncSamples()
     } else if (name === "HttpRequest") {
       HttpRequestSamples()
+    } else if (name === "Animation") {
+      AnimationSamples()
+    } else if (name === "KeyframeAnimation") {
+      KeyframeAnimationSamples()
     }
   }
 
@@ -95,6 +101,10 @@ struct Index {
       this.navStack.pushPath({ name: 'Async' })
     } else if (name === 'HttpRequest') {
       this.navStack.pushPath({ name: 'HttpRequest' })
+    } else if (name === 'Animation') {
+      this.navStack.pushPath({ name: 'Animation' })
+    } else if (name === 'KeyframeAnimation') {
+      this.navStack.pushPath({ name: 'KeyframeAnimation' })
     }
   }
 }
