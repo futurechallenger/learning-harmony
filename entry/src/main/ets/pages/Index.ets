@@ -5,12 +5,13 @@ import { AsyncSamples } from '../components/AsyncSamples';
 import { HttpRequestSamples} from '../components/HttpRequestSamples'
 import { AnimationSamples } from '../components/AnimationSamples'
 import { KeyframeAnimationSamples } from '../components/KeyframeAnimationSamples'
+import { GestureSamples } from '../components/GestureSamples'
 
 @Entry
 @ComponentV2
 struct Index {
   navStack: NavPathStack = new NavPathStack()
-  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples', 'HttpRequest', 'Animation', 'KeyframeAnimation']
+  listContents: Array<string> = ['PopupSamples', 'TabsSamples', 'AsyncSamples', 'HttpRequest', 'Animation', 'KeyframeAnimation', 'Gesture']
 
   aboutToAppear(): void {
     console.log('>>>Index > aboutToAppear')
@@ -89,6 +90,8 @@ struct Index {
       AnimationSamples()
     } else if (name === "KeyframeAnimation") {
       KeyframeAnimationSamples()
+    } else if (name === "Gesture") {
+      GestureSamples()
     }
   }
 
@@ -105,6 +108,8 @@ struct Index {
       this.navStack.pushPath({ name: 'Animation' })
     } else if (name === 'KeyframeAnimation') {
       this.navStack.pushPath({ name: 'KeyframeAnimation' })
+    } else if (name === 'Gesture') {
+      this.navStack.pushPath({ name: 'Gesture' })
     }
   }
 }

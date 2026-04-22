@@ -53,8 +53,6 @@ export struct KeyframeAnimationSamples {
       this.animator2?.play()
     })
     .onHidden(() => {
-      // this.animator?.stop()
-      // this.animator2?.stop()
       this.resetAnimation()
     })
   }
